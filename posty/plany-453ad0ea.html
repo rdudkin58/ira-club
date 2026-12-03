@@ -168,6 +168,8 @@ html,body{margin:0}
 .lock-wait .lock-form{visibility:hidden}
 
 .approval-state{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid #d6ad52;background:#fbf3e1;color:#62491d}.approval-state[data-approval="rework"]{border-color:#d58b54;background:#fff0e3;color:#784018}.approval-state[data-approval="approved"]{border-color:#8da88a;background:#eff3e9;color:#285340}
+
+.approval-state[data-approval="checking"],.approval-state[data-approval="unknown"]{border-color:var(--line);background:var(--surface);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -223,9 +225,39 @@ html,body{margin:0}
       return JSON.parse(f.util.decodeUtf8(d.output.getBytes()));
     });});
   }
+  async function syncApprovalBadges(doc,fetchPage,Parser,base,URLCtor){
+  const badges=Array.from(doc.querySelectorAll('.plan .approval-state'));
+  const labels={review:'На согласовании',rework:'На доработке',approved:'Согласовано'};
+  for(const badge of badges){badge.dataset.approval='checking';badge.textContent='Проверяем статус…';}
+  async function check(badge){
+    let timer,controller;
+    try{
+      const card=badge.closest('a'),raw=card?.getAttribute('href');
+      if(!raw||!/^[a-z0-9][a-z0-9-]{1,160}\.html$/.test(raw)||raw==='plany-453ad0ea.html')throw Error('invalid path');
+      const u=new URLCtor(raw,base),root=new URLCtor(base);
+      if(u.origin!==root.origin||!/^\/posty\/[a-z0-9-]+\.html$/.test(u.pathname)||u.search||u.hash)throw Error('invalid origin');
+      if(typeof AbortController==='function'){controller=new AbortController();timer=setTimeout(()=>controller.abort(),8000);}
+      const response=await fetchPage(u.href,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:controller?.signal});
+      if(!response.ok||(response.url&&response.url!==u.href))throw Error('fetch failed');
+      const page=new Parser().parseFromString(await response.text(),'text/html'),blocks=page.querySelectorAll('.approval-box[data-approval]');
+      if(blocks.length!==1)throw Error('missing status');
+      const box=blocks[0],state=box.dataset.approval;
+      if(!Object.prototype.hasOwnProperty.call(labels,state))throw Error('invalid status');
+      if(state==='approved'){
+        const day=box.dataset.approvedAt;
+        if(!day||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day)throw Error('missing approval date');
+      }
+      badge.dataset.approval=state;badge.textContent=labels[state];
+      const go=card.querySelector('.plan-go');if(go)go.textContent=state==='approved'?'Открыть план →':'Открыть план для согласования →';
+    }catch(_){badge.dataset.approval='unknown';badge.textContent='Статус не проверен';}
+    finally{if(timer)clearTimeout(timer);}
+  }
+  for(let i=0;i<badges.length;i+=4)await Promise.all(badges.slice(i,i+4).map(check));
+}
   function show(page){
     document.documentElement.classList.remove('lock-wait');
     document.body.innerHTML=page.h;
+    syncApprovalBadges(document,window.fetch.bind(window),DOMParser,window.location.href,URL).catch(function(){});
     page.s.forEach(function(code){var e=document.createElement('script');e.textContent=code;document.body.appendChild(e);});
     if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();}
   }

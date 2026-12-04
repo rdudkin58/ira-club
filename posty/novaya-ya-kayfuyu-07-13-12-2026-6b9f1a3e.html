@@ -113,6 +113,17 @@
 .week-sheet .mini-row{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}.week-sheet .mini{display:inline-block;width:auto;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--surface);color:var(--ink);font:600 13px/1.2 Manrope,system-ui,sans-serif;cursor:pointer}.week-sheet .bold-fallback{font-weight:500;font-size:13px}.week-sheet .copy-btn.done,.week-sheet .mini.done{background:var(--gold);color:var(--bg)}.week-sheet .mini:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:420px){.week-sheet .rub-row{grid-template-columns:36px minmax(0,1fr)}.week-sheet .rub-topic{grid-column:2}.week-sheet .krug{padding:12px}.week-sheet .k{gap:8px}}
 @media print{.week-sheet .mini-row,.week-sheet .copy-btn{display:none}}
+
+/* Navigation: separate days and additional sections; no horizontal clipping. */
+.week-sheet .days{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;overflow:visible;margin:0;padding:10px 0;max-width:100%;width:100%}
+.week-sheet .days-week,.week-sheet .days-extra{display:grid;gap:6px;min-width:0}
+.week-sheet .days-week{grid-template-columns:repeat(7,minmax(0,1fr))}
+.week-sheet .days-extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+.week-sheet .days .chip{min-width:0;max-width:100%;padding:6px 4px;white-space:normal;text-align:center;overflow-wrap:anywhere;line-height:1.3}
+.week-sheet .days-extra .chip{min-height:36px}
+.week-sheet .day,.week-sheet .section{scroll-margin-top:135px}
+@media(max-width:420px){.week-sheet .days-week{grid-template-columns:repeat(4,minmax(0,1fr))}.week-sheet .days-extra{grid-template-columns:repeat(2,minmax(0,1fr))}.week-sheet .days-extra .chip:last-child{grid-column:1/-1}.week-sheet .day,.week-sheet .section{scroll-margin-top:220px}}
+@media print{.week-sheet .days{display:none}}
 </style></head><body><div class="week-sheet"><div class="wrap">
 <header class="top">
 <div class="eyebrow">ВРЕМЯ ПРОБУЖДЕНИЯ с ИРИНОЙ · Контент-план</div>
@@ -136,8 +147,10 @@
 <p class="hint">Время указано по Москве. 08:00 — «Число дня», 10:00 — основной пост, 14:30 и 19:00 — кружочки (9.12 вечерний анонс МК предлагаем перенести на 17:30, до эфира). Дополнительные посты 7–12.12 в 12:30 и анонс 13.12 в 17:30 — пока ручные слоты/на согласовании, действующий бот их не поддерживает. Нумерология и энергетические практики — символическая/авторская работа, без научных или лечебных гарантий.</p>
 </section>
 <dl class="rub" aria-label="Рубрики недели"><div class="rub-row"><dt>Пн</dt><dd class="rub-tag">#тема_недели</dd><dd class="rub-topic">Сильная и уставшая</dd></div><div class="rub-row"><dt>Вт</dt><dd class="rub-tag">#практика</dd><dd class="rub-topic">От «должна» к «хочу»</dd></div><div class="rub-row"><dt>Ср</dt><dd class="rub-tag">#разбор_ситуации</dd><dd class="rub-topic">Мне тоже нужна поддержка</dd></div><div class="rub-row"><dt>Чт</dt><dd class="rub-tag">#спрашивают</dd><dd class="rub-topic">Кайф без эгоизма</dd></div><div class="rub-row"><dt>Пт</dt><dd class="rub-tag">#послание</dd><dd class="rub-topic">Карта «Две жизни»</dd></div><div class="rub-row"><dt>Сб</dt><dd class="rub-tag">#моя_история</dd><dd class="rub-topic">СОСТОЯНИЕ — ФУНДАМЕНТ</dd></div><div class="rub-row"><dt>Вс</dt><dd class="rub-tag">#сериал</dd><dd class="rub-topic">Вторая страница блокнота</dd></div></dl>
-<nav aria-label="Перейти к дню недели" class="days">
-<a class="chip" href="#w-d7"><span>Пн</span><small>07.12</small></a><a class="chip" href="#w-d8"><span>Вт</span><small>08.12</small></a><a class="chip" href="#w-d9"><span>Ср</span><small>09.12</small></a><a class="chip" href="#w-d10"><span>Чт</span><small>10.12</small></a><a class="chip" href="#w-d11"><span>Пт</span><small>11.12</small></a><a class="chip" href="#w-d12"><span>Сб</span><small>12.12</small></a><a class="chip" href="#w-d13"><span>Вс</span><small>13.12</small></a><a class="chip" href="#w-extra">Reels и Stories</a><a class="chip" href="#mk-flow">МК / Наталья</a><a class="chip" href="#w-check">Проверить</a></nav><section class="day" id="w-d7">
+<nav aria-label="Навигация по контент-плану" class="days">
+<div class="days-week"><a class="chip" href="#w-d7"><span>Пн</span><small>07.12</small></a><a class="chip" href="#w-d8"><span>Вт</span><small>08.12</small></a><a class="chip" href="#w-d9"><span>Ср</span><small>09.12</small></a><a class="chip" href="#w-d10"><span>Чт</span><small>10.12</small></a><a class="chip" href="#w-d11"><span>Пт</span><small>11.12</small></a><a class="chip" href="#w-d12"><span>Сб</span><small>12.12</small></a><a class="chip" href="#w-d13"><span>Вс</span><small>13.12</small></a></div>
+<div class="days-extra"><a class="chip" href="#w-extra">Reels и Stories</a><a class="chip" href="#mk-flow">МК / Наталья</a><a class="chip" href="#w-check">Проверить</a></div>
+</nav><section class="day" id="w-d7">
 <div class="day-head"><h2>Понедельник</h2><span class="date">07.12.2026 · число дня 2</span></div>
 <div class="tags"><span class="tag">#тема_недели</span><span class="tag">Кружочки ×2</span></div>
 <p><strong>Главная мысль:</strong> Сильная и уставшая</p>

@@ -58,3 +58,18 @@ The site is the public frontend for Irina Dudkina's psychology practice and the 
 
 ## Change policy
 Functional changes should normally be made through a dedicated branch and PR. Do not delete old Claude branches merely because they are named `claude/*`; classify them first and preserve history until no longer needed.
+
+## Стандарт обложек предпросмотра ссылок (Open Graph)
+
+Утверждено оператором 09.12.2026 (МСК). Применяется ко всем новым и обновляемым OG-обложкам сайтов Ирины Дудкиной, включая основной сайт и лендинги/тесты. Не относится к обычным изображениям постов.
+
+- Фактический размер финального файла: строго **1200 × 630 px** (40:21, приблизительно 1,91:1).
+- Формат: JPEG (.jpg); цветовой профиль: sRGB.
+- Вес: желательно до 300 КБ.
+- Безопасные отступы: 40–60 px; важные надписи и лица размещать внутри безопасной зоны.
+- Сохранять пропорции без растяжения; исходные фотографии не ретушировать.
+- До публикации проверить фактический размер, формат, вес, цветовой профиль и отсутствие искажений; проверить соответствие `og:image`, `og:image:width`, `og:image:height` и доступность файла.
+- Отдельно проверять фактический предпросмотр в Telegram, TeleBoss и MAX; не считать его подтверждённым только по HTML или GitHub.
+
+Общий источник договорённости: [shared-context.json — preferences.website_og_cover_standard](https://github.com/rdudkin58/ira-psiholog/blob/main/gpt-bridge/shared-context.json).
+Стандарт не отменяет действующих правил согласования и сам по себе не разрешает менять или публиковать существующие обложки и страницы.
